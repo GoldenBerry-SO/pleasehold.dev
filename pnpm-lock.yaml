@@ -52,7 +52,7 @@ importers:
         version: 0.4.2(@trpc/server@11.28.3(typescript@5.7.3))(hono@4.13.19)
       '@hono/zod-openapi':
         specifier: ^1.2.2
-        version: 1.6.3(hono@4.13.19)(zod@4.6.7)
+        version: 1.6.4(hono@4.13.19)(zod@4.6.7)
       '@pleasehold/auth':
         specifier: workspace:*
         version: link:../../packages/auth
@@ -1560,8 +1560,8 @@ packages:
       '@trpc/server': ^10.10.0 || >11.0.0-rc
       hono: '>=4.0.0'
 
-  '@hono/zod-openapi@1.6.3':
-    resolution: {integrity: sha512-VYR82Y60plu8g3pN60OUXMVKpmxh3R04Qs++3DY9vtwZ9/sA/BRY0PcRIR+Z37/3itWtM7pYwT9bKiH9JhqV6Q==}
+  '@hono/zod-openapi@1.6.4':
+    resolution: {integrity: sha512-lovYu5WjAAKLZA+wuTfEqQUpdLJK5TSlBQoQmNscoUd+Z0W1jf9cBBtS839oA/KXhLrUKQ/DN+70U5t20slzmw==}
     engines: {node: '>=16.0.0'}
     peerDependencies:
       hono: '>=4.10.0'
@@ -6368,7 +6368,7 @@ snapshots:
       '@trpc/server': 11.28.3(typescript@5.7.3)
       hono: 4.13.19
 
-  '@hono/zod-openapi@1.6.3(hono@4.13.19)(zod@4.6.7)':
+  '@hono/zod-openapi@1.6.4(hono@4.13.19)(zod@4.6.7)':
     dependencies:
       '@asteasolutions/zod-to-openapi': 9.1.0(zod@4.6.7)
       '@hono/zod-validator': 0.9.1(hono@4.13.19)(zod@4.6.7)
