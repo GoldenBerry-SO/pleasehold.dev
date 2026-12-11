@@ -1,0 +1,23 @@
+---
+// ABOUTME: The way in that closes every inner page: the hosted signup, with the price beside it, and the source.
+// ABOUTME: The price line reads the same values as the pricing section and the structured data.
+import { links, plans, proPrice } from "../data/site";
+---
+
+<section class="cta-band container">
+  <div>
+    <h2>Give your next idea somewhere to start</h2>
+    <p>
+      Free for {plans.free.entriesPerMonth} entries a month. Pro is {proPrice}. No credit card to
+      start.
+    </p>
+  </div>
+  <div class="cta-actions">
+    <a class="button" data-cta href={links.signup}>
+      Start building for free <span aria-hidden="true">↗</span>
+    </a>
+    <a class="text-link" href={links.repo}>
+      Explore the source <span aria-hidden="true">↗</span>
+    </a>
+  </div>
+</section>

@@ -1,0 +1,61 @@
+---
+// ABOUTME: The comparison page: Please Hold beside every tool in src/data/alternatives.ts on the questions that
+// ABOUTME: decide between them, each tool's name leading to its own page with the full table and the sources.
+import Cta from "../../components/Cta.astro";
+import { type FeatureId, alternatives, features } from "../../data/alternatives";
+import { pageAt } from "../../data/pages";
+import { NAME } from "../../data/site";
+import Layout from "../../layouts/Layout.astro";
+
+const entry = pageAt("/compare");
+const shown: FeatureId[] = ["free", "price", "selfhost", "collect", "referrals"];
+const columns = shown.map((id) => features.find((feature) => feature.id === id)!);
+---
+
+<Layout title={entry.title} description={entry.description}>
+  <section class="page page-wide container">
+    <h1 class="page-title">Waitlist tools compared</h1>
+    <p class="page-lead">
+      Several of these tools bring a hosted page, a widget and a referral program. Please Hold is
+      the API and the dashboard behind a form you built, with the source open. Each name opens the full
+      comparison, with the maker’s pages behind every line.
+    </p>
+    <div id="all" class="table-scroll">
+      <table class="summary">
+        <thead>
+          <tr>
+            <th scope="col">
+              <span class="studio-sr-only">Tool</span>
+            </th>
+            {columns.map((column) => (
+              <th scope="col">{column.label}</th>
+            ))}
+          </tr>
+        </thead>
+        <tbody>
+          <tr data-tool="pleasehold">
+            <th scope="row">{NAME}</th>
+            {columns.map((column) => (
+              <td>{column.ours}</td>
+            ))}
+          </tr>
+          {alternatives.map((tool) => (
+            <tr data-tool={tool.id}>
+              <th scope="row">
+                <a href={tool.path}>{tool.name}</a>
+              </th>
+              {shown.map((id) => (
+                <td>{tool.theirs[id]}</td>
+              ))}
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+    <p class="page-checked">
+      Each tool as its maker describes it. “Not stated” means the maker’s pages say nothing either
+      way.
+    </p>
+  </section>
+  <Cta />
+</Layout>

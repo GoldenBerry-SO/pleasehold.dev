@@ -1,0 +1,62 @@
+{
+  "/waitlist-api": {
+    "image": "/og/waitlist-api.png",
+    "headline": "A waitlist API for the form you already built"
+  },
+  "/self-hosted-waitlist": {
+    "image": "/og/self-hosted-waitlist.png",
+    "headline": "A self-hosted waitlist on your own servers"
+  },
+  "/demo-request-api": {
+    "image": "/og/demo-request-api.png",
+    "headline": "A backend for your demo request form"
+  },
+  "/guides": {
+    "image": "/og/guides.png",
+    "headline": "Guides to running a waitlist"
+  },
+  "/guides/waitlist-without-a-database": {
+    "image": "/og/guides/waitlist-without-a-database.png",
+    "headline": "How to collect waitlist signups without a database"
+  },
+  "/guides/waitlist-in-nextjs": {
+    "image": "/og/guides/waitlist-in-nextjs.png",
+    "headline": "How to add a waitlist to a Next.js site"
+  },
+  "/guides/slack-alert-for-waitlist-signups": {
+    "image": "/og/guides/slack-alert-for-waitlist-signups.png",
+    "headline": "How to get a Slack message for every waitlist signup"
+  },
+  "/guides/double-opt-in-for-a-waitlist": {
+    "image": "/og/guides/double-opt-in-for-a-waitlist.png",
+    "headline": "How to add double opt-in to a waitlist"
+  },
+  "/compare": {
+    "image": "/og/compare.png",
+    "headline": "Waitlist tools compared"
+  },
+  "/compare/getwaitlist": {
+    "image": "/og/compare/getwaitlist.png",
+    "headline": "GetWaitlist and Please Hold"
+  },
+  "/compare/waitlister": {
+    "image": "/og/compare/waitlister.png",
+    "headline": "Waitlister and Please Hold"
+  },
+  "/compare/launchlist": {
+    "image": "/og/compare/launchlist.png",
+    "headline": "LaunchList and Please Hold"
+  },
+  "/compare/prefinery": {
+    "image": "/og/compare/prefinery.png",
+    "headline": "Prefinery and Please Hold"
+  },
+  "/compare/tally": {
+    "image": "/og/compare/tally.png",
+    "headline": "Tally and Please Hold"
+  },
+  "/faq": {
+    "image": "/og/faq.png",
+    "headline": "Questions and answers"
+  }
+}

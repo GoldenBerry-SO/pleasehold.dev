@@ -1,0 +1,110 @@
+---
+// ABOUTME: The privacy page: what the website, the hosted dashboard, the API and a self-hosted instance each
+// ABOUTME: store and send, written from the code in this repository, with the studio's policy for rights and deletion.
+// Sources: apps/www/src/scripts/analytics.js, apps/web/src/lib/posthog.ts and routes/__root.tsx,
+// apps/api/src/lib/posthog.ts and routes/v1/entries.ts, apps/api/src/middleware/rate-limit.ts,
+// packages/db/src/schema, apps/worker/src/senders. Read them again before changing a line here.
+import { company, studio, studioPrivacy } from "../data/company";
+import { pageAt } from "../data/pages";
+import { links, longDate } from "../data/site";
+import Layout from "../layouts/Layout.astro";
+
+const entry = pageAt("/privacy");
+const updated = "2026-12-11";
+---
+
+<Layout title={entry.title} description={entry.description}>
+  <article class="page legal container">
+    <h1 class="page-title">Privacy</h1>
+    <p class="page-lead">
+      Please Hold is run by {company.name}, which trades as {studio.name} and is the controller of
+      the data described here. This page says what each part of the product stores and sends.
+      {studio.name}’s <a href={studioPrivacy}>privacy policy</a> applies as well and covers your
+      rights and how deletion works.
+    </p>
+    <p class="page-checked">
+      Last updated <time datetime={updated}>{longDate(updated)}</time>.
+    </p>
+
+    <section class="page-section">
+      <h2>This website</h2>
+      <p>
+        pleasehold.dev is a set of static pages served through Cloudflare, which sees the address
+        your request comes from in order to answer it. The site has no forms and no accounts, and
+        its fonts are served from the site itself.
+      </p>
+      <p>
+        The site uses PostHog, on servers in the European Union, to count the pages opened and the
+        links clicked. PostHog keeps an identifier in your browser, in a cookie and in local
+        storage, so that two visits from the same browser can be told apart. Session replay is
+        switched on in that PostHog project, so a visit can be played back as a recording of the
+        page. Blocking the script changes nothing about how the site works.
+      </p>
+    </section>
+
+    <section class="page-section">
+      <h2>The hosted dashboard</h2>
+      <p>
+        An account at app.pleasehold.dev holds your name, your email address and either a password
+        or a sign-in through GitHub or Google where those are offered. Each session records the IP
+        address and the browser it was opened from.
+      </p>
+      <p>
+        The dashboard uses the same PostHog project as this website, session replay included.
+        Once you are signed in it attaches your account id and email address to the pages you open
+        and the actions you take there.
+      </p>
+      <p>
+        Pro is paid through Stripe. Stripe holds your card; Please Hold stores the Stripe customer
+        and subscription ids and the plan you are on. A logo you upload for a project is kept in
+        object storage.
+      </p>
+    </section>
+
+    <section class="page-section">
+      <h2>The signups your forms send</h2>
+      <p>
+        For each entry the API stores the email address, the name, company and message when your
+        project collects them, any metadata you attach, the queue position, the status and the
+        times it was created and verified. These are your signups: you decide what is collected,
+        and Please Hold processes it for you.
+      </p>
+      <p>
+        Entries are passed on only where you point them. A notification channel you add sends the
+        entry to that Slack, Discord or Telegram destination, to your webhook address or to your
+        email recipients. Verification and confirmation emails to the people who sign up, and
+        email notifications to you, are sent through Resend.
+      </p>
+      <p>
+        When an entry is created the API records an event in PostHog with the project id, the
+        entry id, the position and whether double opt-in is on. The email address is left out of
+        that event. Requests are rate limited by API key, or by IP address when no key is sent,
+        and that counter lasts a minute.
+      </p>
+    </section>
+
+    <section class="page-section">
+      <h2>A self-hosted instance</h2>
+      <p>
+        When you run Please Hold yourself, accounts, projects and entries live in your own
+        PostgreSQL database and the emails go out through your own Resend key. The code as
+        published still reports to the PostHog project above: the dashboard sends page views with
+        the signed-in account’s id and email address, and the API sends the entry event described
+        in the last section. The calls are in apps/web/src/lib/posthog.ts and
+        apps/api/src/lib/posthog.ts in the <a href={links.repo}>repository</a>, where you can
+        remove them from your copy.
+      </p>
+    </section>
+
+    <section class="page-section">
+      <h2>Your rights and how to reach us</h2>
+      <p>
+        You can ask for a copy of your data, have it corrected or have it deleted by writing to{" "}
+        <a href={`mailto:${company.email}`}>{company.email}</a> from the address on the account.
+        If you are in the EU or EEA these are your rights under the GDPR, and you may also
+        complain to your data protection authority. If you signed up to somebody’s waitlist, ask
+        that company first, since the list is theirs; we will help them answer you.
+      </p>
+    </section>
+  </article>
+</Layout>

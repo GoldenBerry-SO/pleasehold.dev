@@ -1,20 +1,24 @@
 ---
+// ABOUTME: The three steps from a project to the first signup, each with the piece of the API it uses.
+// ABOUTME: Links on to the waitlist API page and the API reference.
+import { links } from "../data/site";
+
 const steps = [
   {
     number: "01",
-    title: "Make it yours.",
+    title: "Make it yours",
     text: "Create a waitlist or demo-request project. Choose your fields and generate a project-scoped API key.",
     code: "Project-scoped API key",
   },
   {
     number: "02",
-    title: "Connect your form.",
+    title: "Connect your form",
     text: "Send a JSON payload from your server. Keep your frontend, your framework, and every pixel of your brand.",
     code: "POST /api/v1/entries",
   },
   {
     number: "03",
-    title: "Meet your first users.",
+    title: "Meet your first users",
     text: "See entries in your dashboard and get notified in the tools your team already uses.",
     code: "201 Created",
   },
@@ -24,12 +28,16 @@ const steps = [
 <section class="steps-section container" id="developers">
   <div class="section-heading">
     <div>
-      <p class="eyebrow">A small API. A shorter to-do list.</p>
-      <h2>From idea to “you’re on the list.”</h2>
+      <h2>From idea to “you’re on the list”</h2>
     </div>
-    <a class="text-link" href="https://app.pleasehold.dev/docs">
-      Read the API docs <span aria-hidden="true">↗</span>
-    </a>
+    <div class="section-links">
+      <a class="text-link" href="/waitlist-api">
+        The waitlist API, step by step <span aria-hidden="true">→</span>
+      </a>
+      <a class="text-link" href={links.docs}>
+        Read the API docs <span aria-hidden="true">↗</span>
+      </a>
+    </div>
   </div>
   <div class="steps-grid">
     {steps.map((step) => (

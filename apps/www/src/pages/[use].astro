@@ -1,0 +1,101 @@
+---
+// ABOUTME: One page per way of using Please Hold from src/data/uses.ts: what you need, the steps in order,
+// ABOUTME: the limits beside the promise, the questions people ask, and the pages a reader would want next.
+import Crumbs from "../components/Crumbs.astro";
+import Cta from "../components/Cta.astro";
+import EntryFilm from "../components/films/EntryFilm.astro";
+import Questions from "../components/Questions.astro";
+import Sample from "../components/Sample.astro";
+import { faqPage } from "../data/faq";
+import { pageAt } from "../data/pages";
+import { NAME, SITE, longDate } from "../data/site";
+import { type Use, uses } from "../data/uses";
+import Layout from "../layouts/Layout.astro";
+
+export function getStaticPaths() {
+  return uses.map((entry) => ({ params: { use: entry.id }, props: { entry } }));
+}
+interface Props {
+  entry: Use;
+}
+const { entry } = Astro.props;
+const crumbs = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: NAME, item: `${SITE}/` },
+    { "@type": "ListItem", position: 2, name: entry.heading, item: `${SITE}${entry.path}` },
+  ],
+};
+---
+
+<Layout
+  title={entry.title}
+  description={entry.description}
+  jsonld={[crumbs, faqPage(entry.questions)]}
+>
+  <article class="page container">
+    <Crumbs href="/" label="Please Hold" />
+    <h1 class="page-title">{entry.heading}</h1>
+    <p class="page-lead">{entry.lead}</p>
+    <p class="page-needs">
+      <span class="mono">You need</span>
+      {entry.needs}
+    </p>
+
+    <section id="setup" class="page-section">
+      <h2>How it works, step by step</h2>
+      {entry.film === "entry" && (
+        <div class="page-film">
+          <EntryFilm />
+        </div>
+      )}
+      <ol class="steps">
+        {entry.steps.map((step, index) => (
+          <li>
+            <span class="steps-number" aria-hidden="true">
+              {index + 1}
+            </span>
+            <div>
+              <h3>{step.title}</h3>
+              <p>{step.detail}</p>
+              {step.code && <Sample code={step.code} />}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </section>
+
+    <section class="page-section">
+      <h2>Good to know before you start</h2>
+      <ul id="limits" class="limits">
+        {entry.limits.map((limit) => (
+          <li>{limit}</li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="questions" class="page-section">
+      <h2>Questions</h2>
+      <Questions questions={entry.questions} />
+    </section>
+
+    <section class="page-section">
+      <h2>Read next</h2>
+      <ul id="related" class="related">
+        {entry.related.map((href) => (
+          <li>
+            <a href={href}>
+              {pageAt(href).label} <span aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <p class="page-checked">
+      Checked against the product’s code on{" "}
+      <time data-checked datetime={entry.checked}>{longDate(entry.checked)}</time>.
+    </p>
+  </article>
+  <Cta />
+</Layout>

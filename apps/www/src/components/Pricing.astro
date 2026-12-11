@@ -1,4 +1,8 @@
 ---
+// ABOUTME: The hosted plans, Free and Pro, with what each includes, and the self-hosting note beneath them.
+// ABOUTME: The numbers come from src/data/site.ts, the same values the structured data and the questions use.
+import { links, plans as facts } from "../data/site";
+
 const plans = [
   {
     name: "Free",
@@ -6,9 +10,9 @@ const plans = [
     period: "forever",
     description: "For the idea you can’t wait to ship.",
     cta: "Start building",
-    href: "https://app.pleasehold.dev/signup",
+    href: links.signup,
     features: [
-      "100 entries per month",
+      `${facts.free.entriesPerMonth} entries per month`,
       "1 project",
       "Full API access",
       "All notification channels",
@@ -18,11 +22,11 @@ const plans = [
   },
   {
     name: "Pro",
-    price: "€19",
-    period: "every 3 months",
+    price: `€${facts.pro.euro}`,
+    period: facts.pro.period,
     description: "For the launch that’s picking up speed.",
     cta: "Get Pro",
-    href: "https://app.pleasehold.dev/settings/billing",
+    href: links.billing,
     features: [
       "Unlimited entries and projects",
       "Everything in Free",
@@ -37,8 +41,7 @@ const plans = [
 
 <section class="pricing-section container" id="pricing">
   <div class="section-heading centered">
-    <p class="eyebrow">Room to start. Room to grow.</p>
-    <h2>Your next idea starts free.</h2>
+    <h2>Your next idea starts free</h2>
     <p>Hosted plans for your first signup and everything after.</p>
   </div>
   <div class="pricing-grid">
@@ -89,10 +92,7 @@ const plans = [
         infrastructure.
       </p>
     </div>
-    <a
-      class="text-link"
-      href="https://github.com/GoldenBerry-SO/pleasehold.dev#quick-start-docker"
-    >
+    <a class="text-link" href={links.selfHost}>
       Self-hosting guide <span aria-hidden="true">↗</span>
     </a>
   </div>

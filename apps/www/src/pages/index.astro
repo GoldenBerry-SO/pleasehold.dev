@@ -1,32 +1,27 @@
 ---
-import Layout from "../layouts/Layout.astro";
-import Nav from "../components/Nav.astro";
-import Hero from "../components/Hero.astro";
-import Problem from "../components/Problem.astro";
-import HowItWorks from "../components/HowItWorks.astro";
+// ABOUTME: The home page: what Please Hold is and costs, the dashboard, the three steps, what is handled for you,
+// ABOUTME: the open source, the plans and the questions the sections above leave open.
 import Features from "../components/Features.astro";
-import Pricing from "../components/Pricing.astro";
-import FinalCTA from "../components/FinalCTA.astro";
-import ProductPreview from "../components/ProductPreview.astro";
 import FAQ from "../components/FAQ.astro";
-import Footer from "../components/Footer.astro";
-import Motion from "../components/Motion.astro";
+import FinalCTA from "../components/FinalCTA.astro";
+import Hero from "../components/Hero.astro";
+import HowItWorks from "../components/HowItWorks.astro";
 import OpenSource from "../components/OpenSource.astro";
+import Pricing from "../components/Pricing.astro";
+import Problem from "../components/Problem.astro";
+import ProductPreview from "../components/ProductPreview.astro";
+import { home } from "../data/pages";
+import Layout from "../layouts/Layout.astro";
 ---
 
-<Layout title="pleasehold.dev — Waitlists. One API call.">
-  <Nav />
-  <main id="main-content">
-    <Hero />
-    <Problem />
-    <ProductPreview />
-    <HowItWorks />
-    <Features />
-    <OpenSource />
-    <Pricing />
-    <FAQ />
-    <FinalCTA />
-  </main>
-  <Footer />
-  <Motion />
+<Layout title={home.title} description={home.description} home>
+  <Hero />
+  <Problem />
+  <ProductPreview />
+  <HowItWorks />
+  <Features />
+  <OpenSource />
+  <Pricing />
+  <FAQ />
+  <FinalCTA />
 </Layout>

@@ -1,72 +1,128 @@
 ---
+// ABOUTME: Every page's shell: the head (fonts, description, share image, structured data, analytics), the header,
+// ABOUTME: the footer and the motion control. The home page passes `home` so the header's anchors stay on it.
+import "../styles/fonts.css";
 import "../styles/global.css";
-import PostHog from "../components/posthog.astro";
+import "../styles/pages.css";
+import Footer from "../components/Footer.astro";
+import Motion from "../components/Motion.astro";
+import Nav from "../components/Nav.astro";
+import { company, studio } from "../data/company";
+import shareImages from "../data/shareImages.json";
+import { NAME, SITE, jsonLd, links, plans } from "../data/site";
 
 interface Props {
   title: string;
-  description?: string;
+  description: string;
+  home?: boolean;
+  /** Kept out of search and shares: the 404. */
+  noindex?: boolean;
+  /** Structured data for this page, one entry or several: a page with questions its FAQPage, a guide its
+   *  Article. The home page describes the product, the site and its maker by itself. */
+  jsonld?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const {
-  title,
-  description = "The open-source API for waitlists and demo requests. Use our hosted service or self-host with Docker Compose. Your form, your brand, your infrastructure.",
-} = Astro.props;
-const canonicalURL = new URL(Astro.url.pathname, "https://pleasehold.dev");
+const { title, description, home = false, noindex = false, jsonld } = Astro.props;
+// The build writes file-style paths (/faq.html, /index.html); the public address has neither.
+const path = Astro.url.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+const canonical = new URL(path, SITE).href;
+// A page with a drawn image of its own (src/data/shareImages.json) gets that one; the rest share the brand card.
+const drawn = (shareImages as Record<string, { image: string }>)[path]?.image;
+const imageUrl = new URL(drawn ?? "/social-card.png", SITE).href;
+const maker = `${SITE}/#organization`;
+const graph: Record<string, unknown>[] = home
+  ? [
+      {
+        "@type": "SoftwareApplication",
+        name: NAME,
+        applicationCategory: "DeveloperApplication",
+        operatingSystem: "Web; self-hosted with Docker",
+        description,
+        url: `${SITE}/`,
+        image: imageUrl,
+        license: links.license,
+        offers: [
+          { "@type": "Offer", name: "Free", price: "0", priceCurrency: "EUR" },
+          {
+            "@type": "Offer",
+            name: "Pro",
+            price: String(plans.pro.euro),
+            priceCurrency: "EUR",
+            description: `Billed ${plans.pro.period}`,
+          },
+        ],
+        publisher: { "@id": maker },
+      },
+      { "@type": "WebSite", name: NAME, url: `${SITE}/` },
+      {
+        "@type": "Organization",
+        "@id": maker,
+        name: company.name,
+        url: studio.url,
+        logo: `${SITE}/favicon.svg`,
+      },
+    ]
+  : [jsonld ?? []].flat();
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
     <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <meta name="viewport" content="width=device-width" />
+    <link rel="sitemap" href="/sitemap.xml" />
     <meta name="theme-color" content="#080d0f" />
     <meta name="color-scheme" content="dark" />
-    <meta name="generator" content={Astro.generator} />
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalURL} />
 
-    <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:url" content={canonicalURL} />
+    <meta property="og:site_name" content={NAME} />
+    <meta property="og:url" content={canonical} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:site_name" content="pleasehold.dev" />
-    <meta
-      property="og:image"
-      content="https://pleasehold.dev/social-card.png"
-    />
+    <meta property="og:image" content={imageUrl} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta
-      property="og:image:alt"
-      content="Please Hold: Waitlists. One API call. Open source. Hosted or self-hosted."
-    />
-
-    <!-- Twitter -->
+    <meta property="og:image:alt" content={title} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta
-      name="twitter:image"
-      content="https://pleasehold.dev/social-card.png"
-    />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={title} />
+    {graph.length > 0 && (
+      <script type="application/ld+json" set:html={jsonLd({ "@graph": graph })} />
+    )}
 
-    <!-- Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;450;500;550;600;650;700&family=Manrope:wght@400;500;600;650;700;750;800&family=IBM+Plex+Mono:wght@400;500&display=swap"
-      rel="stylesheet"
+      rel="preload"
+      href="/fonts/manrope-latin-wght.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
     />
-
-    <title>{title}</title>
-    <PostHog />
+    <link
+      rel="preload"
+      href="/fonts/dm-sans-latin-wght.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <script src="../scripts/canonical-host.ts"></script>
+    <script src="../scripts/analytics.js"></script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">
       Skip to content
     </a>
-    <slot />
+    <Nav home={home} />
+    <main id="main-content">
+      <slot />
+    </main>
+    <Footer />
+    <Motion />
   </body>
 </html>
