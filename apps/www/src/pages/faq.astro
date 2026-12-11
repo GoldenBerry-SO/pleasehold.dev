@@ -20,14 +20,19 @@ const shown = topics.flatMap((topic) => topic.questions);
 ---
 
 <Layout title={entry.title} description={entry.description} jsonld={[crumbs, faqPage(shown)]}>
-  <article class="page container">
+  <article class="page page-wide container">
     <h1 class="page-title">Questions and answers</h1>
     <p class="page-lead">
       What it costs, how the API behaves, how email verification works and what running it yourself
       involves. The <a href={links.docs}>API reference</a> has every field and status code.
     </p>
+    <nav class="topic-links" aria-label="Topics">
+      {topics.map((topic) => (
+        <a href={`#${topic.id}`}>{topic.title}</a>
+      ))}
+    </nav>
     {topics.map((topic) => (
-      <section id={topic.id} class="page-section">
+      <section id={topic.id} class="page-section topic">
         <h2>{topic.title}</h2>
         <Questions questions={topic.questions} />
       </section>

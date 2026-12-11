@@ -6,7 +6,7 @@ import Cta from "../../components/Cta.astro";
 import Questions from "../../components/Questions.astro";
 import { type Alternative, alternatives, features } from "../../data/alternatives";
 import { faqPage } from "../../data/faq";
-import { NAME, SITE, longDate } from "../../data/site";
+import { NAME, SITE, links, longDate } from "../../data/site";
 import Layout from "../../layouts/Layout.astro";
 
 export function getStaticPaths() {
@@ -36,26 +36,28 @@ const crumbs = {
     <h1 class="page-title">{entry.heading}</h1>
     <p class="page-lead">{entry.lead}</p>
 
-    <table id="compare" class="compare">
-      <thead>
-        <tr>
-          <th scope="col">
-            <span class="studio-sr-only">Feature</span>
-          </th>
-          <th scope="col">{NAME}</th>
-          <th scope="col">{entry.name}</th>
-        </tr>
-      </thead>
-      <tbody>
-        {features.map((feature) => (
+    <div class="compare-frame">
+      <table id="compare" class="compare">
+        <thead>
           <tr>
-            <th scope="row">{feature.label}</th>
-            <td data-tool={NAME}>{feature.ours}</td>
-            <td data-tool={entry.name}>{entry.theirs[feature.id]}</td>
+            <th scope="col">
+              <span class="studio-sr-only">Feature</span>
+            </th>
+            <th scope="col">{NAME}</th>
+            <th scope="col">{entry.name}</th>
           </tr>
-        ))}
-      </tbody>
-    </table>
+        </thead>
+        <tbody>
+          {features.map((feature) => (
+            <tr>
+              <th scope="row">{feature.label}</th>
+              <td data-tool={NAME}>{feature.ours}</td>
+              <td data-tool={entry.name}>{entry.theirs[feature.id]}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
     <p class="page-checked">
       {entry.name} as its maker describes it, read on{" "}
       <time data-checked datetime={entry.checked}>{longDate(entry.checked)}</time>. “Not stated”
@@ -63,7 +65,7 @@ const crumbs = {
     </p>
 
     <div class="verdict">
-      <div>
+      <div class="verdict-panel">
         <h2>Choose {entry.name} when</h2>
         <ul id="choose">
           {entry.choose.map((reason) => (
@@ -71,9 +73,12 @@ const crumbs = {
           ))}
         </ul>
       </div>
-      <div>
+      <div class="verdict-panel verdict-ours">
         <h2>Choose Please Hold when</h2>
         <p id="fit">{entry.fit}</p>
+        <a class="button" data-cta href={links.signup}>
+          Start building for free <span aria-hidden="true">↗</span>
+        </a>
       </div>
     </div>
 
