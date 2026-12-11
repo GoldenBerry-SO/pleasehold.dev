@@ -1,0 +1,15 @@
+# ABOUTME: The headers every answer of the site carries: HSTS, nosniff, a referrer policy and a
+# ABOUTME: Content-Security-Policy naming what the pages load. Cloudflare Pages applies this file from dist/.
+# The policy: the site's own scripts (every script is an external file, astro.config.mjs) and PostHog's, styles from
+# the site and inline (the code samples colour their tokens with style attributes), fonts and images from the site,
+# calls to PostHog, a worker from a blob (PostHog's session recorder starts one), and no frame around any page. HSTS is a day for now; a longer age with includeSubDomains once
+# every host of the zone answers over HTTPS.
+/*
+  Strict-Transport-Security: max-age=86400
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: DENY
+  Referrer-Policy: strict-origin-when-cross-origin
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://eu-assets.i.posthog.com https://eu.i.posthog.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data:; connect-src 'self' https://eu.i.posthog.com https://eu-assets.i.posthog.com; worker-src 'self' blob:; frame-ancestors 'none'; base-uri 'self'; form-action 'self'; object-src 'none'
+
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable

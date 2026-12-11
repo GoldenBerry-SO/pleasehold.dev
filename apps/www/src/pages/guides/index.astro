@@ -1,0 +1,34 @@
+---
+// ABOUTME: The guides page: every guide in src/data/guides.ts with what it covers, each leading to its own page.
+// ABOUTME: A guide helps with tools the reader already has before it shows the job in Please Hold.
+import Cta from "../../components/Cta.astro";
+import { guides } from "../../data/guides";
+import { pageAt } from "../../data/pages";
+import Layout from "../../layouts/Layout.astro";
+
+const entry = pageAt("/guides");
+---
+
+<Layout title={entry.title} description={entry.description}>
+  <section class="page page-wide container">
+    <h1 class="page-title">Guides to running a waitlist</h1>
+    <p class="page-lead">
+      Each guide starts with the tools you may already have, with their makers’ documentation as the
+      source, and then shows the same job in Please Hold.
+    </p>
+    <ul id="all" class="guide-list">
+      {guides.map((guide) => (
+        <li>
+          <a href={guide.path}>
+            <h2>{guide.heading}</h2>
+            <p>{guide.description}</p>
+            <span class="mono">
+              Read the guide <span aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+  <Cta />
+</Layout>

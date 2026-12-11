@@ -1,0 +1,259 @@
+/* ABOUTME: The film stage and its controls. A film plays a short close-up of one action in the product and holds its result. */
+/* ABOUTME: Scene lengths are multiples of --u, so one drawing stays sharp at every camera distance. */
+
+.film {
+  container: film / inline-size;
+  width: 100%;
+}
+.film-stage {
+  --w: var(--cw);
+  --h: var(--ch);
+  position: relative;
+  isolation: isolate;
+  container-type: inline-size;
+  width: 100%;
+  max-width: 460px;
+  margin-inline: auto;
+  aspect-ratio: var(--w) / var(--h);
+  border-radius: 16px;
+  overflow: hidden;
+  background: #0b1315;
+  box-shadow: 0 0 0 1px var(--line);
+}
+.film-controls {
+  display: none;
+  align-items: center;
+  gap: 2px;
+  max-width: 460px;
+  margin: 0 auto;
+  height: 44px;
+  color: var(--muted);
+}
+.film[data-ready] .film-controls {
+  display: flex;
+}
+@container film (min-width: 600px) {
+  .film :is(.film-stage, .film-controls) {
+    max-width: none;
+  }
+  .film .film-stage {
+    --w: var(--ww);
+    --h: var(--wh);
+  }
+}
+
+.film-controls button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin-left: -12px;
+  border: 0;
+  border-radius: 50%;
+  background: none;
+  color: inherit;
+  opacity: 0.78;
+  cursor: pointer;
+}
+.film-controls svg {
+  grid-area: 1 / 1;
+  width: 15px;
+  height: 15px;
+  fill: currentColor;
+  visibility: hidden;
+}
+.film:not([data-state="playing"], [data-state="done"]) .film-icon-play,
+.film[data-state="playing"] .film-icon-pause,
+.film[data-state="done"] .film-icon-replay {
+  visibility: visible;
+}
+.film-controls input {
+  -webkit-appearance: none;
+  appearance: none;
+  flex: 1;
+  min-width: 0;
+  height: 44px;
+  margin: 0;
+  background: none;
+  color: inherit;
+  opacity: 0.5;
+  cursor: pointer;
+}
+.film-controls input::-webkit-slider-runnable-track {
+  height: 2px;
+  border-radius: 2px;
+  background: color-mix(in srgb, currentColor 45%, transparent);
+}
+.film-controls input::-moz-range-track {
+  height: 2px;
+  border-radius: 2px;
+  background: color-mix(in srgb, currentColor 45%, transparent);
+}
+.film-controls input::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 10px;
+  height: 10px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: currentColor;
+}
+.film-controls input::-moz-range-thumb {
+  width: 10px;
+  height: 10px;
+  border: 0;
+  border-radius: 50%;
+  background: currentColor;
+}
+.film-controls :is(button, input):is(:hover, :focus-visible) {
+  opacity: 1;
+}
+.film-controls :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -4px;
+  border-radius: 12px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .film[data-ready] .film-controls {
+    display: none;
+  }
+}
+
+/* The finished still fits the whole scene. The engine swaps in a larger --u and scales it back down. */
+.film-world {
+  --u: calc(100cqw / var(--w));
+  position: absolute;
+  left: 0;
+  top: 0;
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+  transform-origin: 0 0;
+  font-family: "DM Sans", sans-serif;
+  font-size: calc(13 * var(--u));
+  line-height: 1.3;
+  text-align: left;
+  color: #d9e8de;
+  letter-spacing: 0;
+}
+.film-world > * {
+  position: absolute;
+}
+/* Props that only exist while a film plays. */
+.f-prop {
+  opacity: 0;
+}
+/* Two states of one label in the same place: the later one is in the flow, the earlier one lies over it. */
+.f-swap {
+  position: relative;
+  display: inline-block;
+}
+.f-swap > .f-prop {
+  position: absolute;
+  right: 0;
+  top: 0;
+  white-space: nowrap;
+}
+
+.f-pointer {
+  left: 0;
+  top: 0;
+  width: calc(20 * var(--u));
+  height: calc(25 * var(--u));
+  opacity: 0;
+  z-index: 30;
+}
+.f-pointer > span {
+  position: absolute;
+  inset: 0;
+  transform-origin: calc(2 * var(--u)) calc(2 * var(--u));
+  filter: drop-shadow(0 calc(2 * var(--u)) calc(3 * var(--u)) rgb(0 0 0 / 0.5));
+}
+.f-pointer svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  margin: calc(-1.5 * var(--u)) 0 0 calc(-2.4 * var(--u));
+}
+.f-pointer i {
+  position: absolute;
+  left: calc(-17 * var(--u));
+  top: calc(-17 * var(--u));
+  width: calc(34 * var(--u));
+  height: calc(34 * var(--u));
+  border: calc(2 * var(--u)) solid var(--mint);
+  border-radius: 50%;
+  opacity: 0;
+}
+
+/* The pieces both films draw with: a card, a window bar, monospaced lines, a typed line and a status pill. */
+.f-card {
+  border-radius: calc(9 * var(--u));
+  background: #0e181a;
+  box-shadow:
+    0 0 0 calc(0.8 * var(--u)) #2b4a45,
+    0 calc(10 * var(--u)) calc(26 * var(--u)) rgb(0 0 0 / 0.45);
+  overflow: hidden;
+}
+.f-top {
+  display: flex;
+  align-items: center;
+  gap: calc(8 * var(--u));
+  height: calc(24 * var(--u));
+  padding: 0 calc(11 * var(--u));
+  box-shadow: 0 calc(0.8 * var(--u)) 0 rgb(255 255 255 / 0.08);
+  font-family: "IBM Plex Mono", monospace;
+  font-size: calc(8.5 * var(--u));
+  color: #a3bcb0;
+}
+.f-dots {
+  display: flex;
+  gap: calc(3.5 * var(--u));
+}
+.f-dots i {
+  width: calc(5 * var(--u));
+  height: calc(5 * var(--u));
+  border-radius: 50%;
+  background: currentColor;
+  opacity: 0.5;
+}
+.f-mono {
+  font-family: "IBM Plex Mono", monospace;
+  font-size: calc(9.5 * var(--u));
+  line-height: calc(17 * var(--u));
+  white-space: pre;
+}
+.f-mint {
+  color: var(--mint);
+}
+.f-dim {
+  color: #8ca79d;
+}
+/* A line that gets typed: the text is drawn in full, a cover the colour of its field hides what is still to come. */
+.f-typed {
+  position: relative;
+  display: inline-block;
+  vertical-align: top;
+}
+.f-typed [data-cover] {
+  position: absolute;
+  inset: 0 calc(-2 * var(--u)) 0 0;
+  opacity: 0;
+}
+.f-typed [data-caret] {
+  position: absolute;
+  left: 0;
+  top: 12%;
+  bottom: 12%;
+  width: calc(1.4 * var(--u));
+  background: var(--mint);
+  opacity: 0;
+}
+.f-pill {
+  display: inline-grid;
+  place-items: center;
+  height: calc(15 * var(--u));
+  padding: 0 calc(7 * var(--u));
+  border-radius: calc(8 * var(--u));
+  font-size: calc(8.5 * var(--u));
+  font-weight: 600;
+}

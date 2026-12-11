@@ -1,0 +1,123 @@
+---
+// ABOUTME: The Slack film: someone joins the waitlist through a site's own form, the form shows their place in line,
+// ABOUTME: and the message "New entry on Orbit launch" arrives in the team's Slack channel.
+// Follows apps/worker/src/senders/slack.ts: the project's name, the email and the position, in that order.
+import Film from "./Film.astro";
+---
+
+<Film
+  name="notify"
+  title="a signup announced in Slack"
+  length={6400}
+  wide={[680, 208]}
+  compact={[340, 366]}
+  label="On a product's own page, ada@example.com is typed into the waitlist form and the pointer clicks Join the waitlist. The form answers: you're number 42 on the list. In Slack, the launch-feed channel receives a message from pleasehold: New entry on Orbit launch, with the email and position 42."
+>
+  <div class="f-card nt-site" data-f="site">
+    <div class="f-top">
+      <span class="f-dots"><i></i><i></i><i></i></span>
+      <span>orbit.example</span>
+    </div>
+    <div class="nt-form">
+      <b>Orbit is almost ready</b>
+      <span class="nt-sub">Leave your email and we’ll save your place.</span>
+      <span class="nt-input">
+        <span class="f-typed" data-f="email"><span data-text>ada@example.com</span><i data-cover></i><i data-caret></i></span>
+      </span>
+      <span class="nt-button" data-f="button">
+        <span class="f-swap"><span data-f="thanks">You’re #42 on the list ✓</span><span class="f-prop nt-join" data-f="join">Join the waitlist</span></span>
+      </span>
+    </div>
+  </div>
+  <div class="f-card nt-slack" data-f="slack">
+    <div class="f-top nt-channel">
+      <span class="nt-hash">#</span>
+      <span>launch-feed</span>
+    </div>
+    <div class="nt-earlier">
+      <i></i>
+      <div><span></span><span></span></div>
+    </div>
+    <div class="nt-note" data-f="note">
+      <span class="nt-mark">Ⅱ</span>
+      <div>
+        <div class="nt-from"><b>pleasehold</b><span class="nt-app">APP</span><span class="nt-now">now</span></div>
+        <div class="nt-text">
+          <b>New entry on Orbit launch</b>
+          <span>Email: ada@example.com</span>
+          <span>Position: #42</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</Film>
+<script>
+  import { spring } from "./engine";
+  import { film } from "./player";
+
+  film("notify", (f) => {
+    const { compact } = f;
+    const email = f.spot("email");
+    const button = f.spot("button", 0.5, 0.55);
+    const slack = f.spot("slack");
+    const note = f.spot("note");
+
+    // Before the signup: the form waits, and the channel has yesterday's chatter only.
+    f.from("note", { o: 0, y: 12, s: 0.97 });
+    f.from("thanks", { o: 0 });
+    f.from("join", { o: 1 });
+
+    const typed = f.type("email", 300, 1150);
+    f.enter(typed - 250, 750, { x: button.x + 90, y: f.height * 0.98 }, button);
+    const clicked = typed + 650;
+    f.click(clicked, "button").leave(clicked + 520);
+    f.to("join", clicked + 160, 90, { o: 0 });
+    f.to("thanks", clicked + 220, 140, { o: 1 });
+
+    // The worker delivers it: the message springs into the channel.
+    const arrived = clicked + 1500;
+    f.to("note", arrived, 170, { o: 1 });
+    f.to("note", arrived, 520, { y: 0, s: 1 }, spring(0.22));
+
+    // Each shot keeps a whole card in frame: the form while it is filled in, then the channel.
+    // On a phone the frame is nearly the whole scene, so it only leans from the top card to the bottom one.
+    const half = f.width / 2;
+    const lean = (322 * f.height) / f.width / 2;
+    const site = f.spot("site");
+    f.shoot([
+      { at: 0, x: compact ? half : site.x, y: compact ? lean : email.y + 6, w: compact ? 322 : 364 },
+      { at: clicked + 560, x: compact ? half : slack.x, y: compact ? f.height - lean : note.y - 6, w: compact ? 322 : 364, k: 16 },
+      { at: 5100, x: half, y: f.height / 2, w: f.width, k: 20 },
+    ]);
+  });
+</script>
+<style is:global>
+  .nt-site { left: calc(14*var(--u)); top: calc(14*var(--u)); width: calc(318*var(--u)); height: calc(180*var(--u)); }
+  .nt-form { display: flex; flex-direction: column; padding: calc(16*var(--u)) calc(18*var(--u)); }
+  .nt-form > b { font-family: Manrope, sans-serif; font-size: calc(15*var(--u)); font-weight: 700; letter-spacing: -.03em; color: #edf7f3; }
+  .nt-sub { margin-top: calc(4*var(--u)); font-size: calc(10*var(--u)); color: #8ca79d; }
+  .nt-input { margin-top: calc(14*var(--u)); height: calc(30*var(--u)); display: flex; align-items: center; padding: 0 calc(11*var(--u)); border-radius: calc(6*var(--u)); background: #0a1518; box-shadow: 0 0 0 calc(.8*var(--u)) #2b4a45; font-size: calc(11.5*var(--u)); color: #edf7f3; }
+  .nt-site [data-cover] { background: #0a1518; }
+  .nt-button { margin-top: calc(9*var(--u)); height: calc(30*var(--u)); display: grid; place-items: center; border-radius: calc(6*var(--u)); background: var(--mint); color: #08251e; font-size: calc(11*var(--u)); font-weight: 600; }
+  .nt-button .f-swap > .f-prop { left: 50%; right: auto; translate: -50% 0; }
+  .nt-slack { left: calc(348*var(--u)); top: calc(14*var(--u)); width: calc(318*var(--u)); height: calc(180*var(--u)); background: #101a1d; }
+  .nt-channel { font-family: "DM Sans", sans-serif; font-size: calc(11*var(--u)); font-weight: 600; color: #edf7f3; gap: calc(4*var(--u)); }
+  .nt-hash { color: #8ca79d; }
+  .nt-earlier { display: flex; gap: calc(9*var(--u)); padding: calc(14*var(--u)) calc(14*var(--u)) 0; opacity: .5; }
+  .nt-earlier i { width: calc(24*var(--u)); height: calc(24*var(--u)); border-radius: calc(6*var(--u)); background: #243b38; }
+  .nt-earlier div { display: grid; gap: calc(6*var(--u)); align-content: center; }
+  .nt-earlier span { display: block; height: calc(5*var(--u)); width: calc(150*var(--u)); border-radius: calc(3*var(--u)); background: #243b38; }
+  .nt-earlier span + span { width: calc(96*var(--u)); }
+  .nt-note { display: flex; gap: calc(9*var(--u)); margin: calc(14*var(--u)) calc(10*var(--u)) 0; padding: calc(10*var(--u)); border-radius: calc(8*var(--u)); background: #142326; box-shadow: 0 0 0 calc(.8*var(--u)) #2b4a45; transform-origin: 50% 100%; }
+  .nt-mark { flex: none; display: grid; place-items: center; width: calc(26*var(--u)); height: calc(26*var(--u)); border-radius: calc(7*var(--u)); background: var(--mint); color: #08251e; font-size: calc(12*var(--u)); font-weight: 700; }
+  .nt-from { display: flex; align-items: center; gap: calc(6*var(--u)); font-size: calc(11*var(--u)); color: #edf7f3; }
+  .nt-app { padding: calc(1*var(--u)) calc(4*var(--u)); border-radius: calc(3*var(--u)); background: #243b38; font-size: calc(7*var(--u)); font-weight: 600; color: #a0b5af; }
+  .nt-now { font-size: calc(8.5*var(--u)); color: #8ca79d; }
+  .nt-text { display: grid; gap: calc(2*var(--u)); margin-top: calc(4*var(--u)); font-size: calc(10.5*var(--u)); color: #c5d6d0; }
+  .nt-text b { color: #edf7f3; }
+  /* Phones: the form above, the channel beneath it. */
+  @container film (max-width: 599.9px) {
+    .nt-site { left: calc(11*var(--u)); top: calc(11*var(--u)); height: calc(166*var(--u)); }
+    .nt-slack { left: calc(11*var(--u)); top: calc(188*var(--u)); height: calc(167*var(--u)); }
+  }
+</style>

@@ -1,12 +1,22 @@
 ---
+// ABOUTME: The footer: the brand and its line, every public page in its groups from src/data/pages.ts,
+// ABOUTME: the ways into the product, and GoldenBerry's signature with the licence and the company name.
+import { company, studio } from "../data/company";
+import { footerGroups, pages } from "../data/pages";
+import { APP, links } from "../data/site";
 import Brand from "./Brand.astro";
+
+const groups = footerGroups.map((group) => ({
+  ...group,
+  links: pages.filter((entry) => entry.group === group.id && entry.path !== "/"),
+}));
 ---
 
 <footer class="site-footer" data-motion-scene>
   <div class="container">
     <div class="footer-main">
-      <div>
-        <a href="/" class="brand-link" aria-label="pleasehold.dev home">
+      <div class="footer-brand">
+        <a href="/" class="brand-link" aria-label="Please Hold home">
           <Brand />
         </a>
         <p>
@@ -14,19 +24,31 @@ import Brand from "./Brand.astro";
           <br />
           Open source. Hosted or self-hosted.
         </p>
+        <div class="footer-product" aria-label="Product links">
+          <a href={APP}>Dashboard ↗</a>
+          <a href={links.docs}>API docs ↗</a>
+          <a href={links.repo}>GitHub ↗</a>
+          <a href={links.selfHost}>Self-host ↗</a>
+        </div>
       </div>
-      <nav aria-label="Footer navigation">
-        <a href="https://app.pleasehold.dev">Dashboard ↗</a>
-        <a href="https://app.pleasehold.dev/docs">API docs ↗</a>
-        <a href="https://github.com/GoldenBerry-SO/pleasehold.dev">GitHub ↗</a>
-        <a href="https://github.com/GoldenBerry-SO/pleasehold.dev#quick-start-docker">
-          Self-host ↗
-        </a>
+      <nav class="footer-pages" aria-label="All pages">
+        {groups.map((group) => (
+          <div>
+            <p class="footer-group">{group.title}</p>
+            <ul>
+              {group.links.map((link) => (
+                <li>
+                  <a href={link.path}>{link.label}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
       </nav>
     </div>
     <div class="footer-bottom">
       <div class="studio-signature">
-        <a href="https://goldenberry.studio">A GoldenBerry Studio product ↗</a>
+        <a href={studio.url}>A GoldenBerry Studio product ↗</a>
         <span>
           Made with{" "}
           <span class="studio-emoji" aria-hidden="true">
@@ -45,7 +67,7 @@ import Brand from "./Brand.astro";
           <span class="studio-sr-only">care</span> in Berlin 🇪🇺
         </span>
       </div>
-      <span class="mono">Open source · AGPL-3.0</span>
+      <span class="mono">Open source · AGPL-3.0 · {company.name}</span>
     </div>
   </div>
 </footer>

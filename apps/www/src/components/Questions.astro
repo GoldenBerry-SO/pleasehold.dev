@@ -1,0 +1,17 @@
+---
+// ABOUTME: Questions with their answers open on the page, so a reader and a search engine see the same words.
+// ABOUTME: Each question is a heading with an id of its own when the data gives one.
+interface Props {
+  questions: { id?: string; question: string; answer: string }[];
+}
+const { questions } = Astro.props;
+---
+
+<div class="qa">
+  {questions.map((item) => (
+    <div id={item.id}>
+      <h3>{item.question}</h3>
+      <p>{item.answer}</p>
+    </div>
+  ))}
+</div>

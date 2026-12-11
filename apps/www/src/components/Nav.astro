@@ -1,5 +1,15 @@
 ---
+// ABOUTME: The sticky header: the brand, the page's sections, the guides and comparisons, and the way in.
+// ABOUTME: On phones the links fold into a menu the toggle opens, and Escape closes it again.
+import { links } from "../data/site";
 import Brand from "./Brand.astro";
+
+interface Props {
+  /** On the home page the section links are anchors; everywhere else they lead back to it. */
+  home?: boolean;
+}
+const { home = false } = Astro.props;
+const section = (id: string) => (home ? `#${id}` : `/#${id}`);
 ---
 
 <header class="site-header">
@@ -8,16 +18,18 @@ import Brand from "./Brand.astro";
       <Brand />
     </a>
     <div class="nav-links" id="main-navigation">
-      <a href="#product">Product</a>
-      <a href="#open-source">Open source</a>
-      <a href="#pricing">Pricing</a>
-      <a href="https://app.pleasehold.dev/docs">Docs ↗</a>
+      <a href={section("product")}>Product</a>
+      <a href={section("open-source")}>Open source</a>
+      <a href={section("pricing")}>Pricing</a>
+      <a href="/guides">Guides</a>
+      <a href="/compare">Compare</a>
+      <a href={links.docs}>Docs ↗</a>
     </div>
     <div class="nav-actions">
-      <a class="nav-login" href="https://app.pleasehold.dev/login">
+      <a class="nav-login" href={links.login}>
         Log in
       </a>
-      <a class="button button-small" href="https://app.pleasehold.dev/signup">
+      <a class="button button-small" href={links.signup}>
         Start building <span aria-hidden="true">↗</span>
       </a>
       <button

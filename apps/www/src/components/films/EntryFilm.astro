@@ -1,0 +1,133 @@
+---
+// ABOUTME: The signup film: a terminal posts ada@example.com to the entries endpoint, the API answers 201 Created
+// ABOUTME: with position 42, and the entry appears at the top of the project's table in the dashboard.
+// Follows apps/api/src/routes/v1/entries.ts (the response) and the dashboard's entries table in apps/web.
+import Film from "./Film.astro";
+---
+
+<Film
+  name="entry"
+  title="a signup through the API"
+  length={6600}
+  wide={[680, 208]}
+  compact={[340, 372]}
+  label="A terminal sends a POST request to /api/v1/entries with the email ada@example.com. The API answers 201 Created with position 42. In the dashboard, ada@example.com appears at the top of the Orbit launch entries with the status New, and the total goes from 41 to 42."
+>
+  <div class="f-card en-term" data-f="term">
+    <div class="f-top">
+      <span class="f-dots"><i></i><i></i><i></i></span>
+      <span>terminal</span>
+    </div>
+    <div class="en-lines f-mono">
+      <div><span class="f-dim">$</span> curl -X POST …/api/v1/entries \</div>
+      <div>{"  "}-H "x-api-key: $PLEASEHOLD_API_KEY" \</div>
+      <div>
+        {"  "}<span class="f-typed" data-f="cmd"><span data-text>{`-d '{"email": "ada@example.com"}'`}</span><i data-cover></i><i data-caret></i></span>
+      </div>
+      <div class="en-resp" data-f="resp">
+        <div><span class="f-mint">201 Created</span></div>
+        <div>{`{ "data": { "position": 42 } }`}</div>
+      </div>
+    </div>
+  </div>
+  <div class="f-card en-dash" data-f="dash">
+    <div class="f-top">
+      <span class="f-dots"><i></i><i></i><i></i></span>
+      <span>app.pleasehold.dev</span>
+    </div>
+    <div class="en-head">
+      <b>Orbit launch</b>
+      <span class="f-pill en-mode">Waitlist</span>
+      <span class="en-total">
+        Total entries
+        <b class="f-swap"><span data-f="count-now">42</span><span class="f-prop" data-f="count-then">41</span></b>
+      </span>
+    </div>
+    <div class="en-table">
+      <div class="en-row en-new" data-f="row">
+        <span>ada@example.com</span>
+        <span class="f-pill en-status-new">New</span>
+        <span class="f-mono">#042</span>
+      </div>
+      <div data-f="rows">
+        <div class="en-row">
+          <span>grace@example.com</span>
+          <span class="f-pill en-status-contacted">Contacted</span>
+          <span class="f-mono">#041</span>
+        </div>
+        <div class="en-row">
+          <span>alan@example.com</span>
+          <span class="f-pill en-status-converted">Converted</span>
+          <span class="f-mono">#040</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</Film>
+<script>
+  import { ease, spring } from "./engine";
+  import { film } from "./player";
+
+  film("entry", (f) => {
+    const { compact } = f;
+    const term = f.spot("term");
+    const cmd = f.spot("cmd");
+    const resp = f.spot("resp");
+    const dash = f.spot("dash");
+    const row = f.spot("row");
+
+    // Before the request: no answer in the terminal, 41 entries, and Grace at the top of the table.
+    f.from("resp", { o: 0, y: 4 });
+    f.from("row", { o: 0, x: -8 });
+    f.from("rows", { y: -row.h });
+    f.from("count-now", { o: 0 });
+    f.from("count-then", { o: 1 });
+
+    // The body is typed, the request goes, the API answers.
+    const typed = f.type("cmd", 350, 1500);
+    const answered = typed + 450;
+    f.to("resp", answered, 260, { o: 1, y: 0 });
+
+    // The same signup, a moment later, in the dashboard.
+    const landed = answered + 1250;
+    f.to("rows", landed, 460, { y: 0 }, spring(0.2));
+    f.to("row", landed + 140, 380, { o: 1, x: 0 }, ease.out);
+    f.to("count-then", landed + 360, 120, { o: 0 });
+    f.to("count-now", landed + 400, 120, { o: 1 });
+
+    // Each shot keeps a whole card in frame: the terminal while it types, then the table.
+    // On a phone the frame is nearly the whole scene, so it only leans from the top card to the bottom one.
+    const half = f.width / 2;
+    const lean = (322 * f.height) / f.width / 2;
+    f.shoot([
+      { at: 0, x: compact ? half : term.x, y: compact ? lean : cmd.y + 8, w: compact ? 322 : 364 },
+      { at: typed + 250, x: compact ? half : term.x, y: compact ? lean : resp.y - 14, w: compact ? 322 : 364, k: 20 },
+      { at: landed - 420, x: compact ? half : dash.x, y: compact ? f.height - lean : row.y + 12, w: compact ? 322 : 364, k: 16 },
+      { at: 5300, x: half, y: f.height / 2, w: f.width, k: 20 },
+    ]);
+  });
+</script>
+<style is:global>
+  .en-term { left: calc(14*var(--u)); top: calc(14*var(--u)); width: calc(318*var(--u)); height: calc(180*var(--u)); background: #0a1518; }
+  .en-lines { padding: calc(13*var(--u)) calc(14*var(--u)); color: #d9e8de; }
+  .en-term [data-cover] { background: #0a1518; }
+  .en-resp { margin-top: calc(11*var(--u)); padding-top: calc(10*var(--u)); box-shadow: inset 0 calc(.8*var(--u)) 0 rgb(255 255 255 / .08); }
+  .en-dash { left: calc(348*var(--u)); top: calc(14*var(--u)); width: calc(318*var(--u)); height: calc(180*var(--u)); }
+  .en-head { display: flex; align-items: center; gap: calc(8*var(--u)); padding: calc(13*var(--u)) calc(14*var(--u)) calc(11*var(--u)); font-size: calc(12*var(--u)); }
+  .en-head > b { font-family: Manrope, sans-serif; font-weight: 700; letter-spacing: -.02em; }
+  .en-mode { background: #173430; color: var(--mint); }
+  .en-total { margin-left: auto; display: flex; align-items: baseline; gap: calc(7*var(--u)); font-size: calc(9*var(--u)); color: #8ca79d; }
+  .en-total b { font-family: Manrope, sans-serif; font-size: calc(15*var(--u)); font-weight: 700; color: #edf7f3; font-variant-numeric: tabular-nums; }
+  .en-table { position: relative; margin: 0 calc(14*var(--u)); box-shadow: inset 0 calc(.8*var(--u)) 0 #243b38; }
+  .en-row { display: grid; grid-template-columns: minmax(0, 1fr) auto calc(34*var(--u)); align-items: center; gap: calc(10*var(--u)); height: calc(31*var(--u)); box-shadow: inset 0 calc(-.8*var(--u)) 0 #243b38; font-size: calc(10.5*var(--u)); }
+  .en-row .f-mono { text-align: right; color: #8ca79d; font-size: calc(9*var(--u)); }
+  .en-new { color: #edf7f3; }
+  .en-status-new { background: #173430; color: var(--mint); }
+  .en-status-contacted { background: #2c2a1c; color: #e6d59a; }
+  .en-status-converted { background: #26233a; color: #c9bff5; }
+  /* Phones: the terminal above, the dashboard beneath it. */
+  @container film (max-width: 599.9px) {
+    .en-term { left: calc(11*var(--u)); top: calc(11*var(--u)); height: calc(168*var(--u)); }
+    .en-dash { left: calc(11*var(--u)); top: calc(190*var(--u)); height: calc(170*var(--u)); }
+  }
+</style>

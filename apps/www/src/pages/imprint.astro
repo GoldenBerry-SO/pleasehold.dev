@@ -1,0 +1,47 @@
+---
+// ABOUTME: The imprint: the company that runs pleasehold.dev, its register entry and how to reach it.
+// ABOUTME: Every value comes from src/data/company.ts, which refuses to build with a blank one.
+import { company, studio } from "../data/company";
+import { pageAt } from "../data/pages";
+import Layout from "../layouts/Layout.astro";
+
+const entry = pageAt("/imprint");
+---
+
+<Layout title={entry.title} description={entry.description}>
+  <article class="page legal container">
+    <h1 class="page-title">Imprint</h1>
+    <p class="page-lead">
+      Please Hold is a product of {studio.name}, the trading name of {company.name}.
+    </p>
+    <dl class="imprint">
+      <dt>Company</dt>
+      <dd>
+        {company.name}
+        <br />
+        {company.form}
+      </dd>
+      <dt>Address</dt>
+      <dd>
+        {company.address.map((line) => (
+          <>
+            {line}
+            <br />
+          </>
+        ))}
+      </dd>
+      <dt>Register</dt>
+      <dd>
+        {company.register}, registry code {company.registryCode}
+      </dd>
+      <dt>VAT number</dt>
+      <dd>{company.vatNumber}</dd>
+      <dt>Member of the board</dt>
+      <dd>{company.boardMember}</dd>
+      <dt>Contact</dt>
+      <dd>
+        <a href={`mailto:${company.email}`}>{company.email}</a>
+      </dd>
+    </dl>
+  </article>
+</Layout>

@@ -1,0 +1,37 @@
+---
+// ABOUTME: The questions page: every topic in src/data/faq.ts with its answers open, so a reader and a search
+// ABOUTME: engine see the same words. The FAQPage structured data is built from the same list.
+import Cta from "../components/Cta.astro";
+import Questions from "../components/Questions.astro";
+import { faqPage, topics } from "../data/faq";
+import { pageAt } from "../data/pages";
+import { NAME, SITE, links } from "../data/site";
+import Layout from "../layouts/Layout.astro";
+
+const entry = pageAt("/faq");
+const crumbs = {
+  "@type": "BreadcrumbList",
+  itemListElement: [
+    { "@type": "ListItem", position: 1, name: NAME, item: `${SITE}/` },
+    { "@type": "ListItem", position: 2, name: "Questions", item: `${SITE}/faq` },
+  ],
+};
+const shown = topics.flatMap((topic) => topic.questions);
+---
+
+<Layout title={entry.title} description={entry.description} jsonld={[crumbs, faqPage(shown)]}>
+  <article class="page container">
+    <h1 class="page-title">Questions and answers</h1>
+    <p class="page-lead">
+      What it costs, how the API behaves, how email verification works and what running it yourself
+      involves. The <a href={links.docs}>API reference</a> has every field and status code.
+    </p>
+    {topics.map((topic) => (
+      <section id={topic.id} class="page-section">
+        <h2>{topic.title}</h2>
+        <Questions questions={topic.questions} />
+      </section>
+    ))}
+  </article>
+  <Cta />
+</Layout>

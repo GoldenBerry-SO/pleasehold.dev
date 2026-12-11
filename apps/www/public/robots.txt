@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://pleasehold.dev/sitemap.xml

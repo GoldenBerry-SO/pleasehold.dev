@@ -1,0 +1,25 @@
+---
+// ABOUTME: A code sample inside a guide or a setup step, coloured like the hero's and scrollable on a phone.
+// ABOUTME: The language is guessed from the sample's first characters; shell is the default.
+import { Code } from "astro:components";
+
+interface Props {
+  code: string;
+}
+const { code } = Astro.props;
+const lang = /^(curl|git|cp|docker)\b/.test(code)
+  ? "bash"
+  : /^</.test(code)
+    ? "html"
+    : /^(CREATE|INSERT)\b/.test(code)
+      ? "sql"
+      : /^POST\b/.test(code)
+        ? "text"
+        : /^\{/.test(code)
+          ? "json"
+          : "typescript";
+---
+
+<div class="sample">
+  <Code code={code} lang={lang} theme="github-dark" />
+</div>

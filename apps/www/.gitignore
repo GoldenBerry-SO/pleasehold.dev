@@ -1,2 +1,7 @@
 # astro generated types
 .astro/
+# playwright output
+test-results/
+playwright-report/
+# wrangler local state
+.wrangler/

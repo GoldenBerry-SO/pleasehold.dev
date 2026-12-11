@@ -3,9 +3,12 @@
   "type": "module",
   "version": "0.0.1",
   "scripts": {
-    "dev": "astro dev",
+    "dev": "astro dev --port 8822",
     "build": "astro build",
-    "preview": "astro preview",
+    "preview": "wrangler pages dev dist --port 8822",
+    "share": "astro build && node scripts/share-images.mjs",
+    "test": "playwright test",
+    "typecheck": "astro check",
     "astro": "astro"
   },
   "dependencies": {
@@ -15,6 +18,10 @@
     "tailwindcss": "^4.2.1"
   },
   "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@playwright/test": "1.63.0",
+    "@types/node": "^26.6.12",
+    "typescript": "~5.7.3",
     "wrangler": "^4.70.0"
   }
 }

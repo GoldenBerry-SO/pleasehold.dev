@@ -1,3 +1,9 @@
+---
+// ABOUTME: The home page's closing band: the pause mark in its orbit, one line and the way to a first project.
+// ABOUTME: The orbit is decoration and hidden from assistive technology.
+import { links } from "../data/site";
+---
+
 <section class="final-section" data-motion-scene>
   <div class="container final-inner">
     <div class="pause-orbit" aria-hidden="true">
@@ -8,14 +14,13 @@
         <i></i>
       </div>
     </div>
-    <p class="eyebrow">Keep building. We’ll keep the list.</p>
     <h2>
       Great things
       <br />
-      are worth waiting for.
+      are worth waiting for
     </h2>
-    <p>Give your next idea somewhere to start.</p>
-    <a class="button" href="https://app.pleasehold.dev/signup">
+    <p>Keep building. We’ll keep the list.</p>
+    <a class="button" href={links.signup}>
       Create your first project <span aria-hidden="true">↗</span>
     </a>
     <span class="final-index mono" aria-hidden="true">
