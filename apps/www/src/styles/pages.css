@@ -170,11 +170,17 @@
 
 /* A way that uses what the reader already has. */
 .way {
+	margin-top: 20px;
+	padding: 28px 28px 18px;
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	background: var(--surface);
+}
+.way:first-of-type {
 	margin-top: 28px;
-	padding-top: 26px;
-	border-top: 1px solid var(--line);
 }
 .way ol {
+	list-style: decimal;
 	margin: 12px 0 0;
 	padding-left: 22px;
 	display: grid;
@@ -204,15 +210,47 @@
 	color: var(--mint);
 }
 
-.limits,
-.verdict ul {
-	margin: 20px 0 0;
-	padding-left: 20px;
-	display: grid;
-	gap: 10px;
+/* What holds before you start: one panel, a hairline between the lines. */
+.limits {
+	list-style: none;
+	margin: 28px 0 0;
+	padding: 6px 28px;
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	background: var(--surface);
 }
-.limits li::marker,
-.verdict li::marker {
+.limits li {
+	position: relative;
+	padding: 16px 0 16px 24px;
+}
+.limits li + li {
+	border-top: 1px solid var(--line);
+}
+.limits li::before {
+	content: "";
+	position: absolute;
+	left: 2px;
+	top: 27px;
+	width: 6px;
+	height: 6px;
+	border-radius: 50%;
+	background: var(--mint);
+}
+.verdict ul {
+	list-style: none;
+	margin: 20px 0 0;
+	padding: 0;
+	display: grid;
+	gap: 12px;
+}
+.verdict li {
+	position: relative;
+	padding-left: 26px;
+}
+.verdict li::before {
+	content: "✓";
+	position: absolute;
+	left: 0;
 	color: var(--mint);
 }
 
@@ -229,6 +267,56 @@
 	max-width: 700px;
 }
 
+/* The questions page: the topics as links under the headline, then each topic beside its answers. */
+.topic-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 10px;
+	margin-top: 32px;
+}
+.page .topic-links a {
+	display: inline-flex;
+	align-items: center;
+	min-height: 44px;
+	padding: 0 18px;
+	border: 1px solid var(--line);
+	border-radius: 100px;
+	background: var(--surface);
+	font-family: "IBM Plex Mono", monospace;
+	font-size: 12px;
+	color: var(--muted);
+	text-decoration: none;
+	transition:
+		border-color 0.2s,
+		color 0.2s;
+}
+.page .topic-links a:hover {
+	border-color: #588a73;
+	color: var(--mint);
+}
+.topic {
+	display: grid;
+	grid-template-columns: 260px minmax(0, 1fr);
+	gap: 0 64px;
+	padding-top: 48px;
+	border-top: 1px solid var(--line);
+}
+.topic h2 {
+	position: sticky;
+	top: 120px;
+	align-self: start;
+}
+.topic .qa {
+	margin-top: 0;
+}
+.topic .qa > div:first-child {
+	padding-top: 4px;
+}
+.topic .qa > div:last-child {
+	padding-bottom: 0;
+	border-bottom: 0;
+}
+
 .related,
 .sources,
 .guide-list {
@@ -237,22 +325,34 @@
 	padding: 0;
 }
 .related {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 4px 28px;
-	margin-top: 12px;
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+	gap: 14px;
+	margin-top: 24px;
 }
 .related a,
 .page .related a {
-	display: inline-flex;
+	display: flex;
 	align-items: center;
+	justify-content: space-between;
 	gap: 10px;
-	min-height: 44px;
+	min-height: 60px;
+	padding: 12px 20px;
+	border: 1px solid var(--line);
+	border-radius: 8px;
+	background: var(--surface);
 	font-size: 14px;
 	font-weight: 600;
 	text-decoration: none;
+	transition:
+		border-color 0.2s,
+		color 0.2s;
 }
 .related a:hover {
+	border-color: #588a73;
+	color: var(--mint);
+}
+.related a span {
 	color: var(--mint);
 }
 .sources-title,
@@ -277,60 +377,115 @@
 	text-decoration-color: var(--line);
 }
 
-/* The guides page: one row per guide. */
+/* The guides page: one card per guide, a window with the guide's address above its steps. */
 .guide-list {
-	margin-top: 48px;
-	border-bottom: 1px solid var(--line);
-}
-.guide-list a,
-.page .guide-list a {
 	display: grid;
-	grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) auto;
-	align-items: center;
-	gap: 16px 40px;
-	padding: 30px 0;
-	border-top: 1px solid var(--line);
-	text-decoration: none;
+	grid-template-columns: repeat(2, minmax(0, 1fr));
+	gap: 20px;
+	margin-top: 48px;
+}
+.guide-card {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	background: linear-gradient(145deg, #122423f5, #0a1518fa);
+	transition:
+		border-color 0.2s,
+		box-shadow 0.2s;
+}
+.guide-card:hover {
+	border-color: #588a73;
+	box-shadow: 0 12px 55px #0005;
+}
+.guide-card .window-bar {
+	justify-content: flex-start;
+	gap: 14px;
+	padding: 14px 28px;
+}
+.guide-card-body {
+	display: flex;
+	flex: 1;
+	flex-direction: column;
+	padding: 28px;
 }
 .guide-list h2 {
-	font-size: 21px;
+	font-size: 22px;
 	letter-spacing: -0.03em;
 	line-height: 1.3;
 }
+.page .guide-list h2 a {
+	text-decoration: none;
+}
+/* The headline's link covers the card, so the whole card opens the guide. */
+.guide-list h2 a::after {
+	content: "";
+	position: absolute;
+	inset: 0;
+}
+.guide-card:hover h2 {
+	color: var(--mint);
+}
 .guide-list p {
+	margin-top: 12px;
 	font-size: 14px;
 	line-height: 1.75;
 	color: var(--muted);
 }
-.guide-list .mono {
-	font-size: 11px;
-	color: var(--mint);
-	white-space: nowrap;
+.guide-steps {
+	list-style: none;
+	display: grid;
+	gap: 10px;
+	margin: 24px 0 0;
+	padding: 20px 0 0;
+	border-top: 1px solid #ffffff15;
+	font-size: 13px;
+	line-height: 1.5;
 }
-.guide-list a:hover h2 {
+.guide-steps li {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+.guide-steps .steps-number {
+	flex-shrink: 0;
+	width: 24px;
+	height: 24px;
+	font-size: 11px;
+}
+.guide-more {
+	margin-top: auto;
+	padding-top: 26px;
+	font-size: 11px;
 	color: var(--mint);
 }
 
-/* Comparison tables: hairlines, our column in full ink. */
-.compare,
-.summary {
+/* The table on a tool's page: one panel, hairlines, our column raised and in full ink. */
+.compare-frame {
+	margin-top: 44px;
+	padding: 20px 28px;
+	border: 1px solid var(--line);
+	border-radius: 12px;
+	background: var(--surface);
+}
+.compare {
 	width: 100%;
 	border-collapse: collapse;
 	text-align: left;
 	font-size: 14px;
 	line-height: 1.6;
 }
-.compare {
-	margin-top: 44px;
-}
-.compare :is(th, td),
-.summary :is(th, td) {
-	padding: 15px 20px 15px 0;
+.compare :is(th, td) {
+	padding: 15px 20px;
 	border-top: 1px solid var(--line);
 	vertical-align: top;
 }
-.compare thead th,
-.summary thead th {
+.compare :is(th, td):first-child {
+	padding-left: 0;
+}
+.compare thead th {
 	border-top: 0;
 	font-family: "IBM Plex Mono", monospace;
 	font-size: 11px;
@@ -341,7 +496,16 @@
 	vertical-align: bottom;
 }
 .compare thead th:nth-child(2) {
+	border-radius: 8px 8px 0 0;
 	color: var(--mint);
+}
+.compare thead th:nth-child(2),
+.compare td:first-of-type {
+	background: #163a3080;
+	border-top-color: #2d5246;
+}
+.compare tbody tr:last-child td:first-of-type {
+	border-radius: 0 0 8px 8px;
 }
 .compare tbody th {
 	width: 26%;
@@ -354,49 +518,138 @@
 .compare td:first-of-type {
 	color: var(--ink);
 }
-.compare tbody tr:last-child :is(th, td),
-.summary tbody tr:last-child :is(th, td) {
-	border-bottom: 1px solid var(--line);
+
+/* The comparison page: the table drawn as one card per tool, the same fact on the same line of every card. */
+.summary,
+.summary tbody th,
+.summary td {
+	display: block;
 }
-.table-scroll {
-	margin-top: 44px;
-	overflow-x: auto;
+.summary thead {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
 }
-.summary {
-	min-width: 860px;
+.summary tbody {
+	display: grid;
+	grid-template-columns: repeat(3, minmax(0, 1fr));
+	gap: 20px;
+	margin-top: 48px;
+}
+.summary tbody tr {
+	position: relative;
+	display: grid;
+	grid-row: span 6;
+	grid-template-rows: subgrid;
+	row-gap: 0;
+	padding: 24px 28px 14px;
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	background: var(--surface);
+	text-align: left;
+	transition:
+		border-color 0.2s,
+		box-shadow 0.2s;
+}
+.summary tbody tr:not([data-tool="pleasehold"]):hover {
+	border-color: #588a73;
+	box-shadow: 0 12px 55px #0005;
 }
 .summary tbody th {
-	font-weight: 600;
-	white-space: nowrap;
+	padding-bottom: 14px;
+	font-family: Manrope, sans-serif;
+	font-size: 22px;
+	font-weight: 650;
+	letter-spacing: -0.03em;
+	line-height: 44px;
 }
 .summary tbody th a,
 .page .summary tbody th a {
-	display: inline-flex;
+	display: flex;
 	align-items: center;
+	justify-content: space-between;
 	min-height: 44px;
+	text-decoration: none;
 }
-.summary td {
-	color: var(--muted);
+/* The name's link covers the card, so the whole card opens the comparison. */
+.summary tbody th a::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	border-radius: 10px;
 }
-.summary tr[data-tool="pleasehold"] :is(th, td) {
-	background: var(--surface-raised);
-	color: var(--ink);
-}
-.summary tr[data-tool="pleasehold"] th {
-	padding-left: 14px;
+.summary tbody th a::after {
+	content: "→";
+	font-family: "DM Sans", sans-serif;
+	font-size: 18px;
+	font-weight: 400;
 	color: var(--mint);
 }
+.summary td {
+	padding: 13px 0;
+	border-top: 1px solid var(--line);
+	font-size: 14px;
+	line-height: 1.6;
+	color: var(--muted);
+}
+.summary td::before {
+	content: attr(data-label);
+	display: block;
+	margin-bottom: 3px;
+	font-family: "IBM Plex Mono", monospace;
+	font-size: 10px;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	color: var(--muted);
+}
+.summary tbody tr[data-tool="pleasehold"] {
+	border-color: #426a59;
+	background: linear-gradient(145deg, #163a30, #0e211e);
+	box-shadow: 0 0 60px -25px #8affd82b;
+}
+.summary tr[data-tool="pleasehold"] th {
+	color: var(--mint);
+}
+.summary tr[data-tool="pleasehold"] td {
+	border-top-color: #ffffff20;
+	color: var(--ink);
+}
+
+/* When the other tool fits and when ours does: two panels of one height, ours in the Pro card's green. */
 .verdict {
 	display: grid;
 	grid-template-columns: repeat(2, minmax(0, 1fr));
-	gap: 40px 56px;
+	gap: 20px;
 	margin-top: 64px;
+}
+.verdict-panel {
+	display: flex;
+	flex-direction: column;
+	padding: 32px;
+	border: 1px solid var(--line);
+	border-radius: 10px;
+	background: var(--surface);
+}
+.verdict-ours {
+	border-color: #426a59;
+	background: linear-gradient(145deg, #163a30, #0e211e);
+	box-shadow: 0 0 60px -25px #8affd82b;
 }
 .verdict h2 {
 	font-size: 22px;
 }
 .verdict p {
 	margin-top: 20px;
+}
+.verdict-ours p {
+	margin-bottom: 28px;
+	color: #c3d6cb;
+}
+.verdict-ours .button {
+	align-self: flex-start;
+	margin-top: auto;
 }
 
 .legal .page-section {
@@ -432,33 +685,31 @@
 	color: var(--ink);
 }
 
-/* The way in that closes every inner page. */
+/* The way in that closes every inner page: the home page's closing band at an inner page's size. */
 .cta-band {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 32px;
-	max-width: 1064px;
 	margin-top: 56px;
-	margin-bottom: 88px;
-	padding-block: 40px;
-	border-block: 1px solid var(--line);
 }
-.cta-band h2 {
-	font-size: 26px;
-	letter-spacing: -0.035em;
+.cta-band .final-inner {
+	padding-block: 68px 76px;
 }
-.cta-band p {
-	margin-top: 10px;
-	font-size: 14px;
-	color: var(--muted);
+.cta-band .final-inner h2 {
+	max-width: 620px;
+	margin: 0 0 16px;
+	font-size: 40px;
+	letter-spacing: -1.6px;
+	line-height: 1.12;
+	text-wrap: balance;
+}
+.cta-band .pause-orbit {
+	transform: translateY(-50%) scale(0.72);
 }
 .cta-actions {
+	position: relative;
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 22px;
-	flex-shrink: 0;
+	gap: 16px 26px;
+	margin-top: 30px;
 }
 
 /* Home: the link pairs beside a section heading and under the questions heading. */
@@ -484,7 +735,6 @@
 	display: flex;
 	flex-wrap: wrap;
 	gap: 6px 22px;
-	max-width: 300px;
 	margin-top: 22px;
 	font-size: 12px;
 }
@@ -529,16 +779,20 @@
 	.site-footer .footer-main {
 		flex-direction: column;
 	}
+	/* The groups keep one row, spread across the width, down to the width where they fold into two columns. */
 	.site-footer .footer-pages {
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		justify-content: space-between;
+		gap: 28px 24px;
 	}
-	.footer-product {
-		max-width: none;
+	.summary tbody {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
 	}
-	.guide-list a,
-	.page .guide-list a {
+	.topic {
 		grid-template-columns: minmax(0, 1fr);
-		gap: 10px;
+		gap: 20px;
+	}
+	.topic h2 {
+		position: static;
 	}
 }
 /* Six links need more room than the header has below 960px, so the menu folds earlier than the 800px layout. */
@@ -581,13 +835,15 @@
 		grid-template-columns: minmax(0, 1fr);
 		margin-top: 52px;
 	}
-	.cta-band {
-		flex-direction: column;
-		align-items: flex-start;
-		margin-bottom: 64px;
+	.guide-list {
+		grid-template-columns: minmax(0, 1fr);
 	}
-	.site-footer .footer-pages {
-		grid-template-columns: repeat(2, minmax(0, 1fr));
+	.cta-band .final-inner {
+		padding-block: 56px 64px;
+	}
+	.cta-band .final-inner h2 {
+		font-size: 32px;
+		letter-spacing: -1.2px;
 	}
 	.footer-pages a,
 	.footer-product a {
@@ -609,9 +865,48 @@
 		top: 66px;
 	}
 }
+/* Two columns that fill in reading order: no group is left alone on a row of its own. */
+@media (max-width: 720px) {
+	.site-footer .footer-pages {
+		display: block;
+		columns: 2;
+		column-gap: 24px;
+	}
+	.footer-pages > div {
+		break-inside: avoid;
+		padding-bottom: 28px;
+	}
+	.site-footer .footer-main {
+		gap: 36px;
+		padding-bottom: 14px;
+	}
+}
 @media (max-width: 640px) {
 	.page h2 {
 		font-size: 24px;
+	}
+	.summary tbody {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 16px;
+	}
+	.summary tbody tr,
+	.verdict-panel,
+	.guide-card-body {
+		padding-inline: 22px;
+	}
+	.guide-card .window-bar {
+		padding-inline: 22px;
+	}
+	.way,
+	.limits {
+		padding-inline: 20px;
+	}
+	.compare-frame {
+		margin-top: 36px;
+		padding: 4px 20px;
+	}
+	.compare tbody tr:first-child {
+		border-top: 0;
 	}
 	.steps > li {
 		grid-template-columns: minmax(0, 1fr);
@@ -639,8 +934,14 @@
 		padding: 0;
 		border: 0;
 	}
-	.compare td {
+	.compare td,
+	.compare td:first-of-type {
 		margin-top: 10px;
+		background: none;
+		border-radius: 0;
+	}
+	.compare td:first-of-type::before {
+		color: var(--mint);
 	}
 	.compare td::before {
 		content: attr(data-tool);
@@ -650,5 +951,36 @@
 		letter-spacing: 0.06em;
 		text-transform: uppercase;
 		color: var(--muted);
+	}
+}
+
+/* Below the width where the page has a margin to float in, the motion control takes a line of its own under the
+   footer, so it never lies over a link or a line of text. */
+@media (max-width: 1479px) {
+	.motion-control {
+		position: static;
+		display: flex;
+		width: fit-content;
+		margin: 0 max(32px, calc((100vw - 1216px) / 2 + 32px)) 28px auto;
+		box-shadow: none;
+	}
+	.site-footer .footer-bottom {
+		padding-bottom: 20px;
+	}
+}
+@media (max-width: 800px) {
+	.motion-control {
+		margin-right: 24px;
+		min-height: 44px;
+	}
+}
+@media (max-width: 520px) {
+	.motion-control {
+		margin-right: 20px;
+	}
+}
+@media (max-width: 360px) {
+	.motion-control {
+		margin-right: 16px;
 	}
 }

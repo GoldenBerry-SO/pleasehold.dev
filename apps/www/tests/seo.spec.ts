@@ -687,6 +687,93 @@ test.describe('on a tablet', () => {
 	}
 });
 
+test.describe('the footer at every width', () => {
+	const groups = 'footer nav[aria-label="All pages"] > div';
+
+	for (const width of [1440, 1024, 768]) {
+		test(`the page groups stand in one row of columns at ${width}px`, async ({ page }) => {
+			await page.setViewportSize({ width, height: 900 });
+			await page.goto('/compare');
+			const tops = await page
+				.locator(groups)
+				.evaluateAll((all) => all.map((group) => Math.round(group.getBoundingClientRect().top)));
+			expect(new Set(tops).size, `tops ${tops}`).toBe(1);
+		});
+	}
+
+	test('the page groups fill two columns of like height on a phone', async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.goto('/compare');
+		const boxes = await page.locator(groups).evaluateAll((all) =>
+			all.map((group) => {
+				const box = group.getBoundingClientRect();
+				return { left: Math.round(box.left), bottom: box.bottom };
+			}),
+		);
+		const columns = [...new Set(boxes.map((box) => box.left))];
+		expect(columns).toHaveLength(2);
+		const [first, second] = columns.map((left) =>
+			Math.max(...boxes.filter((box) => box.left === left).map((box) => box.bottom)),
+		);
+		expect(Math.abs(first - second)).toBeLessThan(160);
+	});
+
+	for (const width of [390, 768, 1024, 1440]) {
+		test(`the motion control lies over no text or link at ${width}px`, async ({ page }) => {
+			await page.setViewportSize({ width, height: 844 });
+			await page.goto('/compare');
+			const control = page.locator('.motion-control');
+			await expect(control).toBeVisible();
+			await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+			const [box, footer] = await Promise.all([
+				control.boundingBox(),
+				page.locator('footer').boundingBox(),
+			]);
+			expect(box?.y, 'the control starts under the footer').toBeGreaterThanOrEqual(
+				(footer?.y ?? 0) + (footer?.height ?? 0),
+			);
+		});
+	}
+
+	test('the motion control floats in the margin where the page has one', async ({ page }) => {
+		await page.setViewportSize({ width: 1600, height: 900 });
+		await page.goto('/compare');
+		const control = await page.locator('.motion-control').boundingBox();
+		const content = await page.locator('footer .container').boundingBox();
+		expect(control?.x).toBeGreaterThanOrEqual((content?.x ?? 0) + (content?.width ?? 0));
+	});
+});
+
+test.describe('the hub pages draw one card per page they lead to', () => {
+	test('the comparison page keeps its table, drawn as cards that fit a phone', async ({ page }) => {
+		await page.setViewportSize({ width: 390, height: 844 });
+		await page.goto('/compare');
+		await expect(page.getByRole('row')).toHaveCount(alternatives.length + 2);
+		for (const row of await page.locator('main #all tbody tr').all()) {
+			const box = await row.boundingBox();
+			expect(box?.x).toBeGreaterThanOrEqual(0);
+			expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(390);
+		}
+		// Every fact is readable without scrolling sideways.
+		for (const cell of await page.locator('main #all td').all()) {
+			const box = await cell.boundingBox();
+			expect((box?.x ?? 0) + (box?.width ?? 0)).toBeLessThanOrEqual(390);
+		}
+	});
+
+	test('a guide card opens its guide wherever it is clicked', async ({ page }) => {
+		await page.goto('/guides');
+		const card = page.locator('main #all > li').first();
+		await expect(card.locator('ol > li')).toContainText(
+			guides[0].ours.steps.map((step) => step.title),
+		);
+		// A click on the description, well away from the headline that carries the link.
+		const text = await card.locator('p').boundingBox();
+		await page.mouse.click((text?.x ?? 0) + 40, (text?.y ?? 0) + (text?.height ?? 0) / 2);
+		await expect(page).toHaveURL(new RegExp(`${guides[0].path}$`));
+	});
+});
+
 test.describe('on a phone', () => {
 	test.use({ viewport: { width: 390, height: 844 } });
 

@@ -1,6 +1,8 @@
 ---
 // ABOUTME: The comparison page: Please Hold beside every tool in src/data/alternatives.ts on the questions that
 // ABOUTME: decide between them, each tool's name leading to its own page with the full table and the sources.
+// The table is drawn as one card per tool. Its parts carry their roles in the markup, because a browser stops
+// announcing a table as one once CSS lays its rows out as blocks.
 import Cta from "../../components/Cta.astro";
 import { type FeatureId, alternatives, features } from "../../data/alternatives";
 import { pageAt } from "../../data/pages";
@@ -20,32 +22,30 @@ const columns = shown.map((id) => features.find((feature) => feature.id === id)!
       the API and the dashboard behind a form you built, with the source open. Each name opens the full
       comparison, with the maker’s pages behind every line.
     </p>
-    <div id="all" class="table-scroll">
-      <table class="summary">
-        <thead>
-          <tr>
-            <th scope="col">
-              <span class="studio-sr-only">Tool</span>
-            </th>
+    <div id="all">
+      <table class="summary" role="table">
+        <thead role="rowgroup">
+          <tr role="row">
+            <th scope="col" role="columnheader">Tool</th>
             {columns.map((column) => (
-              <th scope="col">{column.label}</th>
+              <th scope="col" role="columnheader">{column.label}</th>
             ))}
           </tr>
         </thead>
-        <tbody>
-          <tr data-tool="pleasehold">
-            <th scope="row">{NAME}</th>
+        <tbody role="rowgroup">
+          <tr data-tool="pleasehold" role="row">
+            <th scope="row" role="rowheader">{NAME}</th>
             {columns.map((column) => (
-              <td>{column.ours}</td>
+              <td role="cell" data-label={column.label}>{column.ours}</td>
             ))}
           </tr>
           {alternatives.map((tool) => (
-            <tr data-tool={tool.id}>
-              <th scope="row">
+            <tr data-tool={tool.id} role="row">
+              <th scope="row" role="rowheader">
                 <a href={tool.path}>{tool.name}</a>
               </th>
-              {shown.map((id) => (
-                <td>{tool.theirs[id]}</td>
+              {columns.map((column) => (
+                <td role="cell" data-label={column.label}>{tool.theirs[column.id]}</td>
               ))}
             </tr>
           ))}

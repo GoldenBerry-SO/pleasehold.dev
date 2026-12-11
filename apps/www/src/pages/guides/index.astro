@@ -1,6 +1,7 @@
 ---
 // ABOUTME: The guides page: every guide in src/data/guides.ts with what it covers, each leading to its own page.
 // ABOUTME: A guide helps with tools the reader already has before it shows the job in Please Hold.
+// Each card names the guide's Please Hold steps in their order, so a reader sees the shape of the job first.
 import Cta from "../../components/Cta.astro";
 import { guides } from "../../data/guides";
 import { pageAt } from "../../data/pages";
@@ -18,14 +19,34 @@ const entry = pageAt("/guides");
     </p>
     <ul id="all" class="guide-list">
       {guides.map((guide) => (
-        <li>
-          <a href={guide.path}>
-            <h2>{guide.heading}</h2>
-            <p>{guide.description}</p>
-            <span class="mono">
-              Read the guide <span aria-hidden="true">→</span>
+        <li class="guide-card">
+          <div class="window-bar mono" aria-hidden="true">
+            <span class="window-dots">
+              <i />
+              <i />
+              <i />
             </span>
-          </a>
+            <span>{guide.path}</span>
+          </div>
+          <div class="guide-card-body">
+            <h2>
+              <a href={guide.path}>{guide.heading}</a>
+            </h2>
+            <p>{guide.description}</p>
+            <ol class="guide-steps">
+              {guide.ours.steps.map((step, index) => (
+                <li>
+                  <span class="steps-number" aria-hidden="true">
+                    {index + 1}
+                  </span>
+                  {step.title}
+                </li>
+              ))}
+            </ol>
+            <span class="mono guide-more" aria-hidden="true">
+              Read the guide →
+            </span>
+          </div>
         </li>
       ))}
     </ul>
