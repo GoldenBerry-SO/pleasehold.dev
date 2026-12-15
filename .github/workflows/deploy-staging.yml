@@ -79,10 +79,20 @@ jobs:
           ssh-key: ${{ secrets.INFRA_DEPLOY_KEY }}
           ref: main
 
+      # A pinned release with its checksum, fetched as a release asset. The upstream
+      # install script asks the GitHub API without a token, and on a hosted runner's
+      # shared address that request is refused often enough to fail the deploy after
+      # the images are already built.
       - name: Install kustomize
+        env:
+          KUSTOMIZE_VERSION: "5.8.1"
+          KUSTOMIZE_SHA256: 029a7f0f4e1932c52a0476cf02a0fd855c0bb85694b82c338fc648dcb53a819d
         run: |
-          curl -s "https://raw.githubusercontent.com/kubernetes-sigs/kustomize/master/hack/install_kustomize.sh" | bash
-          sudo mv kustomize /usr/local/bin/
+          curl -fsSL --retry 3 -o /tmp/kustomize.tar.gz \
+            "https://github.com/kubernetes-sigs/kustomize/releases/download/kustomize%2Fv${KUSTOMIZE_VERSION}/kustomize_v${KUSTOMIZE_VERSION}_linux_amd64.tar.gz"
+          echo "${KUSTOMIZE_SHA256}  /tmp/kustomize.tar.gz" | sha256sum -c -
+          sudo tar -xzf /tmp/kustomize.tar.gz -C /usr/local/bin kustomize
+          kustomize version
 
       - name: Update all 3 image tags
         working-directory: k8s/apps/pleasehold
