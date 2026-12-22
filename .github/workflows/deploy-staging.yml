@@ -8,6 +8,16 @@ on:
       - "apps/web/**"
       - "apps/worker/**"
       - "packages/**"
+      # What the images take from outside the app folders. A dependency change that only
+      # moves the root manifest or the lockfile changes the images too.
+      - "package.json"
+      - "pnpm-lock.yaml"
+      - "pnpm-workspace.yaml"
+      - ".npmrc"
+      - "turbo.json"
+      - "tsconfig.json"
+      - "scripts/docker-entrypoint.sh"
+      - "scripts/patch-pruned-lockfile.mjs"
       - ".github/workflows/deploy-staging.yml"
   workflow_dispatch:
 
