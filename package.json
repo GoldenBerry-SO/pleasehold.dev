@@ -16,12 +16,14 @@
 		"prepare": "husky"
 	},
 	"pnpm": {
-		"//overrides": "Dual zod: v4 global, v3 for @tanstack/router-* and astro (no v4 support yet). See scripts/patch-pruned-lockfile.mjs for Docker implications.",
+		"//overrides": "Dual zod: v4 global, v3 for @tanstack/router-* and astro (no v4 support yet). See scripts/patch-pruned-lockfile.mjs for Docker implications. esbuild: drizzle-kit and its config loader pin old esbuild releases whose binaries carry known vulnerabilities; both use the release the rest of the workspace is on.",
 		"overrides": {
 			"zod": "^4.6.6",
 			"@tanstack/router-generator>zod": "^4.0.0",
 			"@tanstack/router-plugin>zod": "^4.0.0",
-			"astro>zod": "^4.0.0"
+			"astro>zod": "^4.0.0",
+			"@esbuild-kit/core-utils>esbuild": "0.28.2",
+			"drizzle-kit>esbuild": "0.28.2"
 		}
 	},
 	"devDependencies": {
