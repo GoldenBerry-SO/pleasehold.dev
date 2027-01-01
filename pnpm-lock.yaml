@@ -72,7 +72,7 @@ importers:
         version: 1.7.25(@opentelemetry/api@1.9.0)(drizzle-kit@0.31.11)(drizzle-orm@0.45.4(@opentelemetry/api@1.9.0)(kysely@0.29.9)(postgres@3.4.9))(react-dom@19.3.1(react@19.3.1))(react@19.3.1)(vitest@4.1.12(@opentelemetry/api@1.9.0)(@types/node@22.20.5)(vite@8.3.8(@types/node@22.20.5)(esbuild@0.27.7)(jiti@2.7.0)(tsx@4.23.15)(yaml@2.9.1)))
       bullmq:
         specifier: ^5
-        version: 5.81.5
+        version: 5.81.6
       drizzle-orm:
         specifier: ^0.45.1
         version: 0.45.4(@opentelemetry/api@1.9.0)(kysely@0.29.9)(postgres@3.4.9)
@@ -248,7 +248,7 @@ importers:
         version: link:../../packages/db
       bullmq:
         specifier: ^5
-        version: 5.81.5
+        version: 5.81.6
       drizzle-orm:
         specifier: ^0.45.1
         version: 0.45.4(@opentelemetry/api@1.9.0)(kysely@0.29.9)(postgres@3.4.9)
@@ -3606,8 +3606,8 @@ packages:
   buffer-from@1.1.2:
     resolution: {integrity: sha512-E+XQCRwSbaaiChtv6k6Dwgc+bx+Bs6vuKJHHl5kox/BaKbhiXzqQOwK4cO22yElGp2OCmjwVhT3HmxgyPGnJfQ==}
 
-  bullmq@5.81.5:
-    resolution: {integrity: sha512-pW7pFc/X+9AEIx91TWTdIpZ1icfbJnA0unsyzD7VICjCUw8a3qedSjej5dxxn6LjfM1kr2jvalOCGbCmoA5Kxg==}
+  bullmq@5.81.6:
+    resolution: {integrity: sha512-LkOmfh8Fer/8ZuLGiGtU0rc9h9kHNpE7s1dy40vARv/yp6VhUfLCj7vwAYYJPdTxQ/FRNXQB+47npr+MUPyg2w==}
     engines: {node: '>=12.22.0'}
     peerDependencies:
       redis: '>=5.0.0'
@@ -8700,7 +8700,7 @@ snapshots:
 
   buffer-from@1.1.2: {}
 
-  bullmq@5.81.5:
+  bullmq@5.81.6:
     dependencies:
       cron-parser: 4.9.0
       ioredis: 5.11.1
